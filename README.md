@@ -2,7 +2,7 @@
 
 An engineering showcase for **Yash Yadav**: real-time systems, backend reliability, and the problems that only show up in production.
 
-This is not a resume pasted onto a page. The site is built around four outcomes, three case studies (Circle, CallScope, AI PR Reviewer), and two merged flutter-webrtc pull requests.
+The site is built around four verifiable outcomes, a Circle engineering case study, CallScope and AI PR Reviewer (with live demos), two merged flutter-webrtc pull requests, and three technical notes.
 
 ## Run locally
 
@@ -19,4 +19,10 @@ npm start
 npm run lint
 ```
 
-Content lives in `src/data/portfolio.ts`. The Circle echo story is at `/work/circle`.
+## Content map
+
+- Copy and links: `src/data/portfolio.ts`
+- Circle case study: `/work/circle`
+- Engineering notes: `/notes`
+- CallScope live demo: [callscope-eight.vercel.app](https://callscope-eight.vercel.app) (synthetic telemetry)
+- AI PR Reviewer live demo: [ai-pr-reviewer-vert.vercel.app](https://ai-pr-reviewer-vert.vercel.app)

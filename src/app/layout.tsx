@@ -14,7 +14,7 @@ const sans = Schibsted_Grotesk({
 });
 
 const description =
-  "Software engineer who ships real-time communication systems, backend infrastructure and developer tools. Open to full-time roles in India and remotely.";
+  "Full-stack software engineer specializing in real-time systems. Production WebRTC, FastAPI backends, and two merged flutter-webrtc contributions. Open to roles in India and remotely.";
 
 export const metadata: Metadata = {
   title: {
@@ -42,6 +42,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
         </Script>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <SiteHeader />
         {children}
         <SiteFooter />

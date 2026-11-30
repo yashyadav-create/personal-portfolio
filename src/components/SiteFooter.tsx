@@ -10,6 +10,8 @@ export default function SiteFooter() {
         <span aria-hidden="true"> · </span>
         Open to remote opportunities
         <span aria-hidden="true"> · </span>
+        <a href="/notes">Engineering notes</a>
+        <span aria-hidden="true"> · </span>
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

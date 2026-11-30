@@ -6,6 +6,7 @@ import { NAME, RESUME_URL } from "@/data/portfolio";
 const nav = [
   { href: "/#work", label: "Work" },
   { href: "/#open-source", label: "Open Source" },
+  { href: "/notes", label: "Notes" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];

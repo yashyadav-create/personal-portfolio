@@ -1,67 +1,67 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import { CircleArchitecture, ErleChart } from "@/components/CircleVisuals";
+import CodeExcerpt from "@/components/CodeExcerpt";
+import External from "@/components/External";
 import {
+  CALLSCOPE_LIVE,
+  CALLSCOPE_SRC,
   CERT_IMAGE,
   CERT_URL,
   EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
   NAME,
+  PR_REVIEWER_LIVE,
+  PR_REVIEWER_SRC,
   RESUME_URL,
+  WEBRTC_STARS,
+  callscopeMetrics,
+  circleMetrics,
   circleStack,
-  compactStack,
   contributions,
   focuses,
+  heroStack,
   jobs,
+  notes,
+  ossSummary,
   outcomes,
   proud,
+  reviewerMetrics,
+  stackGroups,
 } from "@/data/portfolio";
-
-function External({
-  href,
-  children,
-  className,
-}: {
-  href: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
-  );
-}
 
 export default function Home() {
   return (
-    <main id="top">
+    <main id="main" tabIndex={-1}>
       <section className="hero">
         <div className="hero-copy">
-          <p className="kicker">Software Engineer · Full-stack · Real-time Systems</p>
-          <h1 className="hero-title">Building software that works beyond the happy path.</h1>
-          <p className="hero-lead">
-            I build products that work in the real world. Especially when things get complicated.
-          </p>
+          <p className="kicker">Full-stack software engineer · Real-time systems</p>
+          <h1 className="hero-title">I build real-time products and the systems that keep them reliable.</h1>
           <p className="hero-body">
-            From real-time communication systems and backend infrastructure to developer tools and
-            AI-powered applications, I enjoy taking ideas from architecture to production — and
-            solving the problems that show up along the way.
+            I work across application development, backend infrastructure and real-time
+            communication — taking products from implementation to production and solving the
+            difficult problems in between.
           </p>
           <p className="hero-status">
             <span className="dot" aria-hidden="true" />
-            Currently exploring full-time Software Engineering opportunities in India and remotely.
+            Nearly 3 years of experience · India / Remote · Open to opportunities
           </p>
+          <ul className="chips chips--hero" aria-label="Primary stack">
+            {heroStack.map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
           <div className="hero-actions">
             <a href="#work" className="button button--primary">
               Explore my work
+              <span aria-hidden="true"> ↗</span>
             </a>
-            <a href="#contact" className="button">
-              Get in touch
-            </a>
+            <External href={RESUME_URL} className="button">
+              Download resume
+              <span aria-hidden="true"> ↗</span>
+            </External>
           </div>
           <ul className="hero-links">
             <li>
@@ -71,7 +71,7 @@ export default function Home() {
               <External href={LINKEDIN_URL}>LinkedIn</External>
             </li>
             <li>
-              <External href={RESUME_URL}>Resume</External>
+              <a href="#contact">Get in touch</a>
             </li>
           </ul>
         </div>
@@ -92,29 +92,28 @@ export default function Home() {
       <section className="outcomes" aria-labelledby="outcomes-title">
         <header className="section-head">
           <h2 id="outcomes-title" className="section-title">
-            Engineering, measured in outcomes.
+            Selected engineering highlights
           </h2>
-          <p className="section-dek">Not just things I&apos;ve built, but problems I&apos;ve helped solve.</p>
+          <p className="section-dek">Four numbers a hiring manager can verify.</p>
         </header>
         <ul className="outcome-grid">
           {outcomes.map((item) => (
-            <li key={item.value}>
-              <strong>{item.value}</strong>
+            <li key={item.label}>
+              <strong>
+                {item.value}
+                {item.unit ? <span className="outcome-unit"> {item.unit}</span> : null}
+              </strong>
               <span>{item.label}</span>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="section" aria-labelledby="focus-title">
+      <section className="section section--compact" aria-labelledby="focus-title">
         <header className="section-head">
           <h2 id="focus-title" className="section-title">
-            What I&apos;ve been working on
+            Where I spend my time
           </h2>
-          <p className="section-dek">
-            I enjoy working across the stack, but I&apos;m particularly drawn to systems where
-            reliability, performance and user experience meet.
-          </p>
         </header>
         <ul className="focus-grid">
           {focuses.map((item) => (
@@ -128,43 +127,47 @@ export default function Home() {
 
       <section id="work" className="section" aria-labelledby="work-title">
         <header className="section-head">
+          <p className="work-kicker">Building software that works beyond the happy path.</p>
           <h2 id="work-title" className="section-title">
             Selected work
           </h2>
-          <p className="section-dek">A few things I&apos;ve built, broken, debugged and improved.</p>
+          <p className="section-dek">
+            A few things I&apos;ve built, broken, debugged and improved. Circle is the flagship.
+          </p>
         </header>
 
         <article className="case">
-          <p className="case-index">01 — Circle</p>
+          <p className="case-index">01 — Circle · Flagship</p>
           <div className="case-grid">
             <div className="case-copy">
               <h3 className="case-title">Making real-time communication work across devices.</h3>
               <p>
-                At Colligence Research, I worked on a real-time communication platform supporting
-                voice, video, meetings and screen sharing.
+                Circle is a production communication product at Colligence Research: voice, video,
+                meetings and screen sharing. I owned the screen-sharing client work, the FastAPI
+                call backend, and the audio investigation that led to two merged flutter-webrtc
+                contributions. Deployment and CI on AWS were with DevOps.
               </p>
-              <p>My work spanned the application and backend layers:</p>
-              <ul className="case-points">
-                <li>Built cross-platform screen-sharing with adaptive video quality up to 1080p.</li>
-                <li>Developed call-related backend functionality using Python, FastAPI and Supabase.</li>
-                <li>Implemented dual-channel call notifications and multi-device synchronization.</li>
-                <li>Investigated production issues using logs and Grafana.</li>
-                <li>Worked on deployment and CI/CD with the DevOps team.</li>
+              <ul className="metric-row" aria-label="Circle metrics">
+                {circleMetrics.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
               </ul>
               <p>
-                One particularly interesting challenge was an echo issue that the built-in hardware
-                audio processing couldn&apos;t resolve. I traced the problem, enabled software-based
-                acoustic echo cancellation and improved measured Echo Return Loss Enhancement from
-                0.2 dB to over 9 dB.
+                Improved measured Echo Return Loss Enhancement (ERLE) from 0.2 dB to 9+ dB by
+                addressing the hardware audio-processing path and enabling WebRTC software APM. The
+                full investigation — product context, architecture, three challenges, and the echo
+                deep dive — is on the case-study page.
               </p>
-              <p>The fix was subsequently contributed upstream to flutter-webrtc.</p>
               <ul className="chips">
                 {circleStack.map((tech) => (
                   <li key={tech}>{tech}</li>
                 ))}
               </ul>
               <p className="case-links">
-                <Link href="/work/circle">Read the engineering story</Link>
+                <Link href="/work/circle">Read the engineering case study</Link>
                 <a href="#open-source">Open source contributions</a>
               </p>
             </div>
@@ -179,20 +182,27 @@ export default function Home() {
           <p className="case-index">02 — CallScope</p>
           <div className="case-grid">
             <div className="case-copy">
-              <h3 className="case-title">Turning real-time communication events into actionable insights.</h3>
+              <h3 className="case-title">Turning real-time communication events into insights.</h3>
               <p>
-                CallScope is an RTC analytics dashboard built to understand what&apos;s happening
-                across voice calls, meetings and screen-sharing sessions.
+                Built an event-sourced RTC analytics dashboard using a{" "}
+                <strong>synthetic dataset</strong> of 6,400 sessions and 26,000 lifecycle events
+                across 90 days. Metrics are derived from raw events with SQL CTEs — not
+                pre-computed — so a recruiter can clone, seed and inspect every number.
               </p>
               <p>
-                Rather than looking at individual calls, I wanted the bigger picture: connection
-                success, time to accept, abnormal terminations and overall session health.
+                Eight core KPIs answer two different questions: are users successfully using the
+                communication product, and what is breaking when they try? Engagement on one side;
+                connect success, abnormal ends, reconnects and ring→accept latency on the other.
               </p>
-              <p>
-                The pipeline transforms more than 25,000 session lifecycle events into eight KPIs
-                using SQL CTEs and pivot-based aggregation, with a Zod-validated ingest API and 17
-                known-answer tests against hand-computed truth.
-              </p>
+              <p className="synth-note">Synthetic dataset · 90 days · not production traffic</p>
+              <ul className="metric-row" aria-label="CallScope metrics">
+                {callscopeMetrics.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
               <ul className="chips">
                 <li>Next.js</li>
                 <li>TypeScript</li>
@@ -201,19 +211,21 @@ export default function Home() {
                 <li>Vercel</li>
               </ul>
               <p className="case-links">
-                <External href="https://github.com/eccentricyash/callscope">View source code</External>
+                <External href={CALLSCOPE_LIVE}>Explore live demo</External>
+                <External href={CALLSCOPE_SRC}>View source code</External>
+                <Link href="/notes/rtc-analytics-pipeline">Read the pipeline note</Link>
               </p>
             </div>
             <div className="case-visuals">
-              <div className="browser">
+              <External href={CALLSCOPE_LIVE} className="browser">
                 <Image
                   src="/callscope.png"
-                  alt="CallScope dashboard showing active users, sessions, time in sessions and per-day charts"
+                  alt="CallScope dashboard showing active users, sessions, time in sessions and per-day charts over synthetic telemetry"
                   width={1200}
                   height={750}
                   sizes="(min-width: 900px) 480px, 100vw"
                 />
-              </div>
+              </External>
             </div>
           </div>
         </article>
@@ -224,19 +236,26 @@ export default function Home() {
             <div className="case-copy">
               <h3 className="case-title">A second pair of eyes for every pull request.</h3>
               <p>
-                Code reviews are essential, but identifying bugs, security concerns and performance
-                issues takes time.
+                Paste a Git diff or a public GitHub pull request URL. The tool returns a structured
+                review — bugs, security, performance, maintainability — as typed JSON, not a blob of
+                prose.
               </p>
-              <p>
-                I built an AI-powered tool that accepts a Git diff or public GitHub pull request and
-                returns a structured review covering potential bugs, security risks, performance
-                issues and suggested fixes.
-              </p>
-              <p>
-                The focus was on making AI output useful to developers rather than generating another
-                generic block of text: one Zod schema compiled into an API-enforced response schema,
-                prompt-injection defenses, and whole-file truncation at 80KB.
-              </p>
+              <p>The interesting part is not calling Gemini. It is making the output usable:</p>
+              <ul className="case-points">
+                <li>Deterministic diff parsing for files, line counts and new TODO/FIXME comments.</li>
+                <li>One Zod schema compiled into Gemini&apos;s response schema and re-validated on return.</li>
+                <li>Diff treated as untrusted data — prompt-injection comments get reviewed, not obeyed.</li>
+                <li>Diffs over 80 KB are cut at file boundaries; skipped files are listed, never silently dropped.</li>
+                <li>Typed errors and one automatic retry on transient 429/503.</li>
+              </ul>
+              <ul className="metric-row" aria-label="AI PR Reviewer metrics">
+                {reviewerMetrics.map((item) => (
+                  <li key={item.label}>
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
               <ul className="chips">
                 <li>Next.js</li>
                 <li>TypeScript</li>
@@ -246,19 +265,20 @@ export default function Home() {
                 <li>Vercel</li>
               </ul>
               <p className="case-links">
-                <External href="https://github.com/eccentricyash/ai-pr-reviewer">View source code</External>
+                <External href={PR_REVIEWER_LIVE}>Try the live demo</External>
+                <External href={PR_REVIEWER_SRC}>View source code</External>
               </p>
             </div>
             <div className="case-visuals">
-              <div className="browser">
+              <External href={PR_REVIEWER_LIVE} className="browser">
                 <Image
                   src="/pr-reviewer.png"
-                  alt="AI PR Reviewer input screen with a pasted git diff"
+                  alt="AI PR Reviewer input screen with a pasted git diff and a review-pr action"
                   width={1200}
                   height={750}
                   sizes="(min-width: 900px) 480px, 100vw"
                 />
-              </div>
+              </External>
             </div>
           </div>
         </article>
@@ -269,25 +289,68 @@ export default function Home() {
           <h2 id="oss-title" className="section-title">
             Open source
           </h2>
-          <p className="section-dek">I don&apos;t just use open-source software. I contribute to it.</p>
+          <p className="section-dek">
+            Contributed fixes to a {WEBRTC_STARS}-star WebRTC library, working on the native audio
+            and device layers beneath Flutter.
+          </p>
         </header>
-        <p className="oss-lead">
-          Some of my most interesting engineering work has happened while investigating issues deep
-          inside the WebRTC stack.
-        </p>
+        <ul className="oss-summary">
+          {ossSummary.map((item) => (
+            <li key={item.label}>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
         <ul className="oss-grid">
           {contributions.map((pr) => (
             <li key={pr.url}>
-              <External href={pr.url} className="oss-card">
+              <article className="oss-card">
                 <p className="oss-meta">
-                  <span className="merged-pill">Merged</span>
+                  <span className="merged-pill">Merged upstream</span>
                   {pr.repo} #{pr.number}
                 </p>
                 <h3>{pr.title}</h3>
                 <p>{pr.note}</p>
-                <p className="oss-shipped">{pr.shipped}</p>
-                <span className="oss-cta">View pull request ↗</span>
-              </External>
+                <p className="oss-shipped">
+                  {pr.merged} · {pr.shipped}
+                </p>
+                <CodeExcerpt
+                  caption={pr.excerptCaption}
+                  code={pr.excerpt}
+                  annotations={[
+                    { label: "Bug", text: pr.bug },
+                    { label: "Change", text: pr.change },
+                    { label: "Outcome", text: pr.outcome },
+                  ]}
+                />
+                <External href={pr.url} className="oss-cta">
+                  Inspect the merged code ↗
+                </External>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="notes" className="section" aria-labelledby="notes-title">
+        <header className="section-head">
+          <h2 id="notes-title" className="section-title">
+            Engineering notes
+          </h2>
+          <p className="section-dek">Things I learned while building and debugging production software.</p>
+        </header>
+        <ul className="note-list">
+          {notes.map((note) => (
+            <li key={note.slug}>
+              <Link href={`/notes/${note.slug}`} className="note-card">
+                <p className="note-meta">
+                  {note.index} · {note.difficulty}
+                </p>
+                <h3>{note.title}</h3>
+                <p>{note.dek}</p>
+                <span className="oss-cta">Read the note →</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -306,52 +369,59 @@ export default function Home() {
               <div>
                 <h3>
                   <External href={job.companyUrl}>{job.company}</External>
-                  <span>
-                    {" "}
-                    · {job.role}
-                  </span>
+                  <span> · {job.role}</span>
                 </h3>
                 <p>{job.text}</p>
+                {job.href ? (
+                  <p className="timeline-link">
+                    <Link href={job.href}>{job.hrefLabel}</Link>
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
         </ol>
 
         <div className="beyond">
-          <h3>Beyond the code</h3>
-          <p>
-            I&apos;m a Computer Science and technology enthusiast with a B.Tech. in Electronics and
-            Communication Engineering from ABES Engineering College.
-          </p>
-          <p>A few things I&apos;m proud of outside my day-to-day engineering work:</p>
-          <ul className="proud">
-            {proud.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ul>
-          <p>
-            I enjoy understanding how things work under the hood, contributing to open source and
-            experimenting with new technologies.
-          </p>
+          <div>
+            <h3>About</h3>
+            <p>
+              Software engineer with a background in Electronics and Communication Engineering from
+              ABES Engineering College, interested in real-time systems, backend architecture and
+              building reliable products.
+            </p>
+            <ul className="proud">
+              {proud.map((item) => (
+                <li key={item.title}>
+                  <strong>{item.title}</strong>
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
           <External href={CERT_URL} className="cert">
             <Image
               src={CERT_IMAGE}
-              alt="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate certificate for Yash Yadav"
+              alt="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate certificate for Yash Yadav — opens the PDF"
               width={1584}
               height={1224}
-              sizes="(min-width: 900px) 520px, 100vw"
+              sizes="(min-width: 900px) 420px, 100vw"
             />
           </External>
         </div>
 
-        <ul className="chips chips--stack" aria-label="Technologies">
-          {compactStack.map((tech) => (
-            <li key={tech}>{tech}</li>
+        <div className="stack-block" aria-label="Technology">
+          {stackGroups.map((group) => (
+            <div key={group.label}>
+              <p className="stack-label">{group.label}</p>
+              <ul className="chips">
+                {group.items.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section id="contact" className="section contact" aria-labelledby="contact-title">
@@ -361,11 +431,7 @@ export default function Home() {
           </h2>
         </header>
         <p>
-          I&apos;m always interested in conversations about engineering, products, distributed
-          systems and opportunities to build meaningful software.
-        </p>
-        <p>
-          If you&apos;re building something interesting, working on a difficult technical problem or
+          If you&apos;re building a real-time product, working on a difficult technical problem, or
           looking for an engineer who enjoys owning problems end to end, let&apos;s talk.
         </p>
         <div className="contact-actions">
