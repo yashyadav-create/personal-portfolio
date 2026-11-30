@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
+
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import "./globals.css";
 
 const sans = Schibsted_Grotesk({
@@ -11,10 +14,13 @@ const sans = Schibsted_Grotesk({
 });
 
 const description =
-  "Full-stack engineer with ~3 years building production apps in Python, React, FastAPI and AWS. Real-time systems, WebRTC, and GenAI. Open to Software Engineer roles.";
+  "Software engineer who ships real-time communication systems, backend infrastructure and developer tools. Open to full-time roles in India and remotely.";
 
 export const metadata: Metadata = {
-  title: "Yash Yadav · Full-stack engineer",
+  title: {
+    default: "Yash Yadav · Software Engineer",
+    template: "%s · Yash Yadav",
+  },
   description,
   openGraph: {
     title: "Yash Yadav",
@@ -36,7 +42,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
         </Script>
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

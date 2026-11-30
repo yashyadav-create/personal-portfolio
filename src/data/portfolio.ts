@@ -1,13 +1,3 @@
-import type {
-  Contribution,
-  Experience,
-  Highlight,
-  Project,
-  SocialLink,
-  StackGroup,
-  Stat,
-} from "@/types/portfolio";
-
 export const NAME = "Yash Yadav";
 export const EMAIL = "tooyashyadav@gmail.com";
 export const PHONE = "+91 84332 27036";
@@ -16,151 +6,121 @@ export const GITHUB_URL = "https://github.com/eccentricyash";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/yash-yadav-9510a8190";
 export const RESUME_URL = "/Yash_Yadav_Resume.pdf";
 export const CERT_URL = "/oracle-ai-foundations.pdf";
+export const CERT_IMAGE = "/oracle-cert.jpg";
 
-export const stats: Stat[] = [
-  { value: "~3 yrs", label: "shipping production apps" },
-  { value: "2", label: "merged PRs to flutter-webrtc (4.4k★)" },
-  { value: "9+ dB", label: "echo reduction in production" },
-  { value: "70%", label: "less manual regression testing" },
-];
-
-export const about: string[] = [
-  "A lot of what I know comes from production calls: diagnosing a failing echo canceller, switching to software AEC, then sending the fix upstream so other teams do not hit it too.",
-  "Full-stack engineer with about three years building production apps in Python (FastAPI), React, REST APIs, AWS and CI/CD. Strong in real-time systems, debugging, testing, monitoring and GenAI/LLM.",
-];
-
-export const socials: SocialLink[] = [
-  { label: "GitHub", href: GITHUB_URL },
-  { label: "LinkedIn", href: LINKEDIN_URL },
-  { label: "Resume", href: RESUME_URL },
-];
-
-export const projects: Project[] = [
+export const outcomes = [
   {
-    title: "CallScope",
-    description:
-      "RTC analytics dashboard for voice calls, meets and screen shares. Eight KPIs — connect rate, ring-to-accept latency, abnormal-end rate — derived from 25K+ session-lifecycle events with SQL CTE pivots.",
-    problem:
-      "Call logs show volume. They do not show whether people connected, how long the ring took, or why a session died.",
-    built:
-      "Event-sourced SQLite store, Zod-validated ingest, and 17 known-answer tests that prove every metric against hand-computed truth. Surfaces reliability regressions by tracking abnormal endings and reconnect spikes.",
-    image: "/callscope.png",
-    repoLink: "https://github.com/eccentricyash/callscope",
-    techStack: ["Next.js", "TypeScript", "SQLite", "Recharts", "Vercel"],
+    value: "~3 years",
+    label: "Building and shipping production software",
   },
   {
-    title: "AI PR Reviewer",
-    description:
-      "Paste a git diff or a public GitHub PR URL. Get a structured review: score, bugs, security, performance, and suggested fixes.",
-    problem:
-      "LLM reviews fall apart when the model returns free-text JSON, or when a comment in the diff tries to jailbreak the prompt.",
-    built:
-      "Hybrid pipeline: deterministic diff parsing plus Gemini analysis. One Zod schema is compiled into an API-enforced response schema so output is always valid. Prompt-injection defenses, 80KB whole-file truncation, retries on transient failures.",
-    image: "/pr-reviewer.png",
-    repoLink: "https://github.com/eccentricyash/ai-pr-reviewer",
-    techStack: ["Next.js", "TypeScript", "Gemini API", "Zod", "Tailwind", "Vercel"],
+    value: "2 merged PRs",
+    label: "Contributions to flutter-webrtc (4.4k★)",
+  },
+  {
+    value: "0.2 → 9+ dB",
+    label: "Echo Return Loss Enhancement in production",
+  },
+  {
+    value: "70% less",
+    label: "Manual regression testing effort at Crio.do",
   },
 ];
 
-export const contributions: Contribution[] = [
+export const focuses = [
+  {
+    title: "Real-time systems",
+    text: "Voice, video, screen sharing and the infrastructure behind them. I've worked with WebRTC, LiveKit, Flutter and backend systems to make communication reliable across devices.",
+  },
+  {
+    title: "Backend engineering",
+    text: "Designing APIs, managing application state, handling event delivery and building backend systems that can evolve as products grow.",
+  },
+  {
+    title: "Developer tools & AI",
+    text: "Building tools that make engineering workflows better — from analytics dashboards to AI-powered code review systems.",
+  },
+];
+
+export const circleStack = [
+  "Flutter",
+  "Python",
+  "FastAPI",
+  "WebRTC",
+  "LiveKit",
+  "Supabase",
+  "PostgreSQL",
+  "AWS",
+];
+
+export const contributions = [
   {
     repo: "flutter-webrtc/flutter-webrtc",
     number: 1990,
-    title: "fix(macos): use CoreAudio ADM to prevent screen share crash",
+    title: "Preventing macOS crashes during screen sharing",
+    prTitle: "fix(macos): use CoreAudio ADM to prevent screen share crash",
     url: "https://github.com/flutter-webrtc/flutter-webrtc/pull/1990",
-    note: "Shipped in v1.3.1. Stops a macOS crash when toggling the mic during screen share with system audio.",
+    shipped: "Shipped in flutter-webrtc v1.3.1",
+    note: "Fixed a macOS crash triggered when toggling the microphone during screen sharing with system audio by using CoreAudio's Audio Device Module.",
   },
   {
     repo: "flutter-webrtc/flutter-webrtc",
     number: 2104,
-    title: "Android: option to disable built-in hardware AEC/NS",
+    title: "Giving developers control over hardware echo cancellation",
+    prTitle: "Android: option to disable built-in hardware AEC/NS",
     url: "https://github.com/flutter-webrtc/flutter-webrtc/pull/2104",
-    note: "Lets the WebRTC software APM run instead of a leaky hardware echo canceller. Echo in production dropped from 0.2 dB to 9+ dB.",
+    shipped: "Merged July 2026",
+    note: "Added an Android option to disable built-in hardware AEC/NS, allowing WebRTC's software Audio Processing Module to handle echo cancellation instead. This helped resolve a production audio issue and improve ERLE from 0.2 to over 9 dB.",
   },
 ];
 
-export const experience: Experience[] = [
+export const jobs = [
   {
-    role: "Software Engineer",
     company: "Colligence Research",
     companyUrl: "https://colligence.in/",
-    period: "Feb 2025 – Jul 2026",
-    about:
-      "Real-time communications platform: voice, video, meet and screen share on WebRTC, with a Python call backend.",
-    points: [
-      "Built screen sharing for Android, Windows and macOS with network-adaptive video quality, up to 1080p.",
-      "Built and maintained the Python (FastAPI) call backend on Supabase: dual-channel call alerts so none are missed, plus multi-device sync.",
-      "Eliminated call echo in production: diagnosed a failing built-in echo canceller, switched to a software one (echo reduction 0.2 → 9+ dB) and upstreamed the fix to flutter-webrtc (merged).",
-      "Built REST APIs on Supabase (PostgreSQL); worked with DevOps to deploy on AWS with CI/CD.",
-      "Monitored Meet and Screen Share via Grafana and logs, fixing errors; reviewed code for 2–3 teammates.",
-      "Ran the backend as a single codebase for faster delivery, structured to split into microservices as usage grows.",
-    ],
+    role: "Software Engineer",
+    period: "February 2025 – July 2026",
+    text: "Worked on Circle, a real-time communication product. My responsibilities spanned Flutter application development, WebRTC, Python backend engineering, production debugging and infrastructure collaboration.",
   },
   {
-    role: "Project Engineer",
     company: "Crio.do",
     companyUrl: "https://www.crio.do/",
-    period: "Dec 2023 – Jan 2025",
-    about:
-      "Project-based learning platform that trains developers through work-like full-stack sprints.",
-    points: [
-      "Designed and integrated two full-stack sprints into the fellowship curriculum, covering backend API development with Node.js and frontend implementation and validation with React.",
-      "Cut manual regression testing by 70% by architecting an end-to-end Cypress framework for React apps across domains.",
-      "Wrote a debugging guide the whole engineering team adopted, covering 300+ recurring user-reported incidents and cutting error-resolution time by about 7 hours per week.",
-    ],
+    role: "Project Engineer",
+    period: "December 2023 – January 2025",
+    text: "Worked on developer education and engineering quality. Designed full-stack learning sprints, built an end-to-end Cypress regression framework that reduced manual testing effort by 70%, and created an internal debugging guide covering more than 300 recurring incidents.",
   },
 ];
 
-export const highlights: Highlight[] = [
+export const proud = [
   {
-    title: "B.Tech. Electronics and Communication",
-    text: "ABES Engineering College, Ghaziabad. July 2019 – July 2023. Courses: data structures, algorithms, networking, databases, robotics.",
-  },
-  {
-    title: "Oracle Cloud certified",
-    text: "OCI 2025 AI Foundations Associate. Awarded 24 Oct 2025, valid until 24 Oct 2027.",
+    title: "Oracle Cloud Certified",
+    text: "OCI 2025 AI Foundations Associate.",
   },
   {
     title: "Quality Expert at Crio.do",
-    text: "Awarded for project quality and coding standards.",
+    text: "Recognized for project quality and coding standards.",
   },
   {
     title: "GDSC Technical Lead",
-    text: "Led college-wide technical initiatives as Technical Lead of the Google Developer Student Club.",
+    text: "Led technical initiatives through Google's Developer Student Club.",
   },
   {
-    title: "TEDx for 150+ attendees",
-    text: "Spearheaded a TEDx event and secured $2,000 in university and local sponsorships.",
+    title: "TEDx Organizer",
+    text: "Helped organize an event for 150+ attendees and secured $2,000 in sponsorships.",
   },
 ];
 
-export const stack: StackGroup[] = [
-  {
-    label: "Languages",
-    items: ["Python", "JavaScript (ES6+)", "TypeScript", "Java", "Dart", "C++", "SQL"],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "Redux Toolkit", "Next.js", "Flutter", "Tailwind CSS", "GSAP"],
-  },
-  {
-    label: "Backend / realtime",
-    items: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Zod", "WebSockets", "WebRTC", "LiveKit"],
-  },
-  {
-    label: "Cloud / DevOps",
-    items: ["AWS", "Docker", "Kubernetes", "CI/CD (GitHub Actions)", "Git", "Linux"],
-  },
-  {
-    label: "Databases",
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
-  },
-  {
-    label: "QA / monitoring",
-    items: ["Cypress", "automated testing", "code review", "debugging", "Grafana", "logging"],
-  },
-  {
-    label: "AI / LLM",
-    items: ["Gemini API", "LLM integration", "structured outputs (JSON Schema)", "prompt design"],
-  },
+export const compactStack = [
+  "Python",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "FastAPI",
+  "Flutter",
+  "WebRTC",
+  "LiveKit",
+  "PostgreSQL",
+  "AWS",
+  "Gemini",
+  "Cypress",
 ];
