@@ -1,5 +1,5 @@
 {
-  "name": "neha-portfolio",
+  "name": "yash-yadav-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,6 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@calcom/embed-react": "^1.5.3",
     "next": "^16.2.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

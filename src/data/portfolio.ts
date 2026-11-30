@@ -2,224 +2,165 @@ import type {
   Contribution,
   Experience,
   Highlight,
-  Post,
   Project,
-  RecognitionItem,
   SocialLink,
   StackGroup,
   Stat,
 } from "@/types/portfolio";
 
-export const EMAIL = "nehaprasad27118@gmail.com";
-export const X_HANDLE = "nehaaaa_6";
-export const X_FOLLOWERS = "1.7K";
-export const BLOG_URL = "https://nehacodes.hashnode.dev/";
-export const RESUME_URL =
-"https://drive.google.com/file/d/1qE6JAWnL6gkLkg65tPdlU8ou8SHF8wyt/view?usp=drivesdk";
-  
+export const NAME = "Yash Yadav";
+export const EMAIL = "tooyashyadav@gmail.com";
+export const PHONE = "+91 84332 27036";
+export const PHONE_HREF = "tel:+918433227036";
+export const GITHUB_URL = "https://github.com/eccentricyash";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/yash-yadav-9510a8190";
+export const RESUME_URL = "/Yash_Yadav_Resume.pdf";
+export const CERT_URL = "/oracle-ai-foundations.pdf";
+
 export const stats: Stat[] = [
-  { value: "150+", label: "merged open-source PRs" },
-  { value: "19", label: "major repos contributed to" },
-  { value: "2,000+", label: "users on work I shipped" },
-  { value: "68K", label: "views on one demo video" },
+  { value: "~3 yrs", label: "shipping production apps" },
+  { value: "2", label: "merged PRs to flutter-webrtc (4.4k★)" },
+  { value: "9+ dB", label: "echo reduction in production" },
+  { value: "70%", label: "less manual regression testing" },
 ];
 
 export const about: string[] = [
-  "A lot of what I know comes from open source: fixing real bugs in tools I use every day, and having my code reviewed by the people who maintain them.",
+  "A lot of what I know comes from production calls: diagnosing a failing echo canceller, switching to software AEC, then sending the fix upstream so other teams do not hit it too.",
+  "Full-stack engineer with about three years building production apps in Python (FastAPI), React, REST APIs, AWS and CI/CD. Strong in real-time systems, debugging, testing, monitoring and GenAI/LLM.",
 ];
 
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/nehaaprasad" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/neha-prasad-92499821b/" },
-  { label: "X", href: `https://x.com/${X_HANDLE}` },
-  { label: "Instagram", href: "https://www.instagram.com/nehabytess/" },
+  { label: "GitHub", href: GITHUB_URL },
+  { label: "LinkedIn", href: LINKEDIN_URL },
+  { label: "Resume", href: RESUME_URL },
 ];
 
 export const projects: Project[] = [
   {
-    title: "CompliScore",
-    description: "A free 60-second compliance health check for Indian startups.",
-    problem:
-      "Early-stage founders in India often don't know whether their GST, MCA or TDS filings are overdue until a notice arrives.",
-    built:
-      "Type a company name and get a compliance score out of 100, the overdue filings, a rough penalty estimate and a plain-English action plan written by an LLM. No login, no documents.",
-    image: "/compl.png",
-    liveLink: "https://compliscore-nu.vercel.app/",
-    repoLink: "https://github.com/nehaprasad-dev/compliscore",
-    techStack: ["Next.js", "TypeScript", "Groq (Llama 3.3)"],
-  },
-  {
-    title: "CodeTrust",
-    description: "Reviews code and pull requests and gives a Safe, Risky or Block verdict.",
-    problem:
-      "Bugs and security issues reach production when changes are merged without a careful review.",
-    built:
-      "Paste code or a GitHub PR link. It runs deterministic checks, adds an optional LLM review pass, and combines both into a weighted score with a clear verdict. Long analyses run on a Redis queue.",
-    image: "/codetr.png",
-    liveLink: "https://codetrust-lilac.vercel.app",
-    repoLink: "https://github.com/nehaaprasad/codetrust",
-    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis"],
-  },
-  {
-    title: "CareTalk",
+    title: "CallScope",
     description:
-      "An AI mental health agent with real-time therapy sessions, mood tracking and crisis support, built for privacy.",
-    image: "/care.png",
-    liveLink: "https://caretalk-agent.vercel.app/",
-    repoLink: "https://github.com/nehaaprasad/caretalk-agent",
-    techStack: ["Next.js", "TypeScript", "Groq", "MongoDB"],
+      "RTC analytics dashboard for voice calls, meets and screen shares. Eight KPIs — connect rate, ring-to-accept latency, abnormal-end rate — derived from 25K+ session-lifecycle events with SQL CTE pivots.",
+    problem:
+      "Call logs show volume. They do not show whether people connected, how long the ring took, or why a session died.",
+    built:
+      "Event-sourced SQLite store, Zod-validated ingest, and 17 known-answer tests that prove every metric against hand-computed truth. Surfaces reliability regressions by tracking abnormal endings and reconnect spikes.",
+    image: "/callscope.png",
+    repoLink: "https://github.com/eccentricyash/callscope",
+    techStack: ["Next.js", "TypeScript", "SQLite", "Recharts", "Vercel"],
   },
   {
-    title: "Heariffy",
+    title: "AI PR Reviewer",
     description:
-      "Audio classification: a PyTorch CNN served through FastAPI, with a Next.js dashboard to test it.",
-    image: "/aud.png",
-    liveLink: "https://heariffy-byu8.vercel.app/",
-    repoLink: "https://github.com/nehaaprasad/heariffy",
-    techStack: ["Next.js", "Python", "PyTorch", "FastAPI"],
-  },
-  {
-    title: "Eonlogic",
-    description: "An AI site builder that generates a business website from a short brief.",
-    image: "/eon.png",
-    liveLink: "https://eonlogic-mk8l.vercel.app/",
-    repoLink: "https://github.com/nehaaprasad/eonlogic",
-    techStack: ["Next.js", "Express", "PostgreSQL"],
-  },
-  {
-    title: "Eduno",
-    description: "An AI tutoring platform with personalised voice tutors.",
-    image: "/lms.png",
-    liveLink: "https://lms-app-navy.vercel.app/",
-    repoLink: "https://github.com/nehaaprasad/lms-app",
-    techStack: ["Next.js", "Supabase", "Vapi", "Zod"],
-  },
-];
-
-// Pull the latest numbers from x.com when you update this list.
-// Ordered by reach, highest first.
-export const posts: Post[] = [
-  {
-    url: `https://x.com/${X_HANDLE}/status/2103035505587958045`,
-    date: "2026-09-24",
-    text: "I gave an AI agent a job that required money! I didn't give it my credit card. So how did it pay? 👀",
-    views: "63K",
-    likes: "270",
-    video: true,
-  },
-  {
-    url: `https://x.com/${X_HANDLE}/status/2104869253551731046`,
-    date: "2026-09-29",
-    text: "Someone built this and I had to try it. You paste in a URL, and the entire webpage turns into a game you can destroy.",
-    views: "23K",
-    likes: "308",
-    video: true,
-  },
-  {
-    url: `https://x.com/${X_HANDLE}/status/2101978837697396837`,
-    date: "2026-09-21",
-    text: "Someone's dead in Room 12. Seven people are lying. The train leaves in 45 minutes. You can ask anyone anything; the hard part is asking the right question.",
-    views: "18.7K",
-    likes: "169",
-    video: true,
+      "Paste a git diff or a public GitHub PR URL. Get a structured review: score, bugs, security, performance, and suggested fixes.",
+    problem:
+      "LLM reviews fall apart when the model returns free-text JSON, or when a comment in the diff tries to jailbreak the prompt.",
+    built:
+      "Hybrid pipeline: deterministic diff parsing plus Gemini analysis. One Zod schema is compiled into an API-enforced response schema so output is always valid. Prompt-injection defenses, 80KB whole-file truncation, retries on transient failures.",
+    image: "/pr-reviewer.png",
+    repoLink: "https://github.com/eccentricyash/ai-pr-reviewer",
+    techStack: ["Next.js", "TypeScript", "Gemini API", "Zod", "Tailwind", "Vercel"],
   },
 ];
 
 export const contributions: Contribution[] = [
-  { repo: "vercel/next.js", number: 88653, title: "Make RedirectType constant properties literal types", url: "https://github.com/vercel/next.js/pull/88653" },
-  { repo: "mastra-ai/mastra", number: 12400, title: "Support Anthropic programmatic tool calling", url: "https://github.com/mastra-ai/mastra/pull/12400", note: "Fixed a silent agent freeze by synthesising tool-call chunks from streaming deltas." },
-  { repo: "run-llama/LlamaIndexTS", number: 2106, title: "Multi-turn image generation support", url: "https://github.com/run-llama/LlamaIndexTS/pull/2106", note: "With persistent image-id memory across turns." },
-  { repo: "PostHog/posthog", number: 34946, title: "Group property filtering for survey responses", url: "https://github.com/PostHog/posthog/pull/34946", note: "Improved survey segmentation for 10,000+ users." },
-  { repo: "BerriAI/litellm", number: 19265, title: "Keep guardrail patterns on edit and mode toggle", url: "https://github.com/BerriAI/litellm/pull/19265" },
-  { repo: "OpenHands/OpenHands", number: 12702, title: "Fix selected repo disappearing from the repository dropdown", url: "https://github.com/OpenHands/OpenHands/pull/12702" },
-  { repo: "shadcn-ui/ui", number: 8878, title: "Add the @ui-layouts registry to the directory", url: "https://github.com/shadcn-ui/ui/pull/8878" },
-  { repo: "deepset-ai/haystack-core-integrations", number: 3016, title: "Add run_async to AstraEmbeddingRetriever", url: "https://github.com/deepset-ai/haystack-core-integrations/pull/3016" },
-  { repo: "calcom/cal.com", number: 23784, title: "Fix dynamic adapter imports in self-hosted instances", url: "https://github.com/calcom/cal.com/pull/23784" },
-  { repo: "tldraw/tldraw", number: 6987, title: "Custom relative snap points for handles", url: "https://github.com/tldraw/tldraw/pull/6987" },
-  { repo: "PrefectHQ/prefect", number: 19548, title: "Speed up the task_runs count endpoint", url: "https://github.com/PrefectHQ/prefect/pull/19548" },
-  { repo: "payloadcms/payload", number: 15454, title: "Ungenerated image sizes no longer store the original URL", url: "https://github.com/payloadcms/payload/pull/15454" },
-  { repo: "Mintplex-Labs/anything-llm", number: 4258, title: "Add Exa as a search provider", url: "https://github.com/Mintplex-Labs/anything-llm/pull/4258" },
-  { repo: "lancedb/lancedb", number: 2657, title: "Handle nulls in nullable boolean fields", url: "https://github.com/lancedb/lancedb/pull/2657" },
-  { repo: "carbon-design-system/carbon", number: 20756, title: "Fix AI skeleton rendering in flex containers", url: "https://github.com/carbon-design-system/carbon/pull/20756" },
-  { repo: "FlowiseAI/Flowise", number: 5486, title: "Sorting for the role-assigned users table", url: "https://github.com/FlowiseAI/Flowise/pull/5486" },
-  { repo: "firecrawl/firecrawl", number: 2244, title: "Fix image search field mapping in the Python SDK", url: "https://github.com/firecrawl/firecrawl/pull/2244" },
-  { repo: "Budibase/budibase", number: 16970, title: "Previous-step binding for automations", url: "https://github.com/Budibase/budibase/pull/16970" },
-  { repo: "generalaction/emdash", number: 980, title: "Open chat and terminal links in the default browser", url: "https://github.com/generalaction/emdash/pull/980" },
-];
-
-export const recognition: RecognitionItem[] = [
-  { src: "/mg5.png", alt: "PostHog maintainer comment on a merged pull request", prUrl: "https://github.com/PostHog/posthog/pull/34946", label: "PostHog #34946" },
-  { src: "/mg3.png", alt: "Next.js maintainer comment on a merged pull request", prUrl: "https://github.com/vercel/next.js/pull/88653", label: "Next.js #88653" },
-  { src: "/mg.png", alt: "OpenHands maintainer comment on a merged pull request", prUrl: "https://github.com/OpenHands/OpenHands/pull/12702", label: "OpenHands #12702" },
-  { src: "/mg2.png", alt: "shadcn/ui maintainer comment on a merged pull request", prUrl: "https://github.com/shadcn-ui/ui/pull/8878", label: "shadcn/ui #8878" },
-  { src: "/mg8.png", alt: "tldraw maintainer approving a pull request", prUrl: "https://github.com/tldraw/tldraw/pull/6987", label: "tldraw #6987" },
-  { src: "/mg4.png", alt: "Haystack maintainer comment on a merged pull request", prUrl: "https://github.com/deepset-ai/haystack-core-integrations/pull/3016", label: "Haystack #3016" },
-  { src: "/mg6.png", alt: "Prefect maintainer comment on a merged pull request", prUrl: "https://github.com/PrefectHQ/prefect/pull/19548", label: "Prefect #19548" },
-  { src: "/mg7.png", alt: "OpenHands maintainer comment on a merged pull request", prUrl: "https://github.com/OpenHands/OpenHands/pull/13418", label: "OpenHands #13418" },
-  { src: "/mg1.png", alt: "A founder's feedback on CompliScore, shared on LinkedIn", prUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7465349318556790784/", label: "CompliScore feedback" },
+  {
+    repo: "flutter-webrtc/flutter-webrtc",
+    number: 1990,
+    title: "fix(macos): use CoreAudio ADM to prevent screen share crash",
+    url: "https://github.com/flutter-webrtc/flutter-webrtc/pull/1990",
+    note: "Shipped in v1.3.1. Stops a macOS crash when toggling the mic during screen share with system audio.",
+  },
+  {
+    repo: "flutter-webrtc/flutter-webrtc",
+    number: 2104,
+    title: "Android: option to disable built-in hardware AEC/NS",
+    url: "https://github.com/flutter-webrtc/flutter-webrtc/pull/2104",
+    note: "Lets the WebRTC software APM run instead of a leaky hardware echo canceller. Echo in production dropped from 0.2 dB to 9+ dB.",
+  },
 ];
 
 export const experience: Experience[] = [
   {
-    role: "Developer Relations",
-    company: "Vaaya",
-    companyUrl: "https://vaaya.ai/",
-    period: "Jul 2026 – Present",
-    about: "Vaaya is a prepaid wallet that lets AI agents pay for the tools they use, with spending limits you control.",
-    points: [
-      "Made 10 product videos, including the launches of Vaaya Jobs (13K views) and Vaaya Wallet. I wrote, recorded and edited each one.",
-      "Made the agent-payments demo, showing an AI agent paying for a job without a credit card.",
-    ],
-  },
-  {
-    role: "Open Source Community Growth",
-    company: "Warestack",
-    companyUrl: "https://www.warestack.com/",
-    period: "Dec 2025 – May 2026",
-    about: "Warestack builds Watchflow, an agentic governance tool for GitHub.",
-    points: [
-      "Got 15+ GitHub organisations using Watchflow by proposing integrations through pull requests.",
-      "First point of contact for the community: reviewed 30+ pull requests and cut average review time by about 25%.",
-    ],
-  },
-  {
     role: "Software Engineer",
-    company: "nFront Ventures",
-    companyUrl: "https://nfrontventures.com/",
-    period: "Aug 2025 – Jan 2026",
-    about: "nFront Academy is a white-label platform used by 10+ VC funds and their portfolio companies.",
+    company: "Colligence Research",
+    companyUrl: "https://colligence.in/",
+    period: "Feb 2025 – Jul 2026",
+    about:
+      "Real-time communications platform: voice, video, meet and screen share on WebRTC, with a Python call backend.",
     points: [
-      "Built and shipped production features for nFront Academy with Next.js and TypeScript.",
-      "Worked directly with the founder on the product roadmap and technical decisions.",
+      "Built screen sharing for Android, Windows and macOS with network-adaptive video quality, up to 1080p.",
+      "Built and maintained the Python (FastAPI) call backend on Supabase: dual-channel call alerts so none are missed, plus multi-device sync.",
+      "Eliminated call echo in production: diagnosed a failing built-in echo canceller, switched to a software one (echo reduction 0.2 → 9+ dB) and upstreamed the fix to flutter-webrtc (merged).",
+      "Built REST APIs on Supabase (PostgreSQL); worked with DevOps to deploy on AWS with CI/CD.",
+      "Monitored Meet and Screen Share via Grafana and logs, fixing errors; reviewed code for 2–3 teammates.",
+      "Ran the backend as a single codebase for faster delivery, structured to split into microservices as usage grows.",
     ],
   },
   {
-    role: "Intern",
-    company: "Keploy",
-    companyUrl: "https://keploy.io/",
-    period: "May – Jul 2025",
-    about: "Keploy is an open-source tool that generates tests from API traffic.",
+    role: "Project Engineer",
+    company: "Crio.do",
+    companyUrl: "https://www.crio.do/",
+    period: "Dec 2023 – Jan 2025",
+    about:
+      "Project-based learning platform that trains developers through work-like full-stack sprints.",
     points: [
-      "Worked with the core team on test generation, documentation and adoption.",
+      "Designed and integrated two full-stack sprints into the fellowship curriculum, covering backend API development with Node.js and frontend implementation and validation with React.",
+      "Cut manual regression testing by 70% by architecting an end-to-end Cypress framework for React apps across domains.",
+      "Wrote a debugging guide the whole engineering team adopted, covering 300+ recurring user-reported incidents and cutting error-resolution time by about 7 hours per week.",
     ],
   },
 ];
 
 export const highlights: Highlight[] = [
-  { title: "B.Sc. Computer Science", text: "University of the People, California, 2025." },
-  { title: "2 hackathon wins", text: "Including LabLab.ai 2024. MVPs delivered in 24 to 48 hours." },
-  { title: "Oracle Cloud certified", text: "OCI 2025 AI Foundations Associate." },
-  { title: "Mentored 20+ developers", text: "On their open-source contributions." },
+  {
+    title: "B.Tech. Electronics and Communication",
+    text: "ABES Engineering College, Ghaziabad. July 2019 – July 2023. Courses: data structures, algorithms, networking, databases, robotics.",
+  },
+  {
+    title: "Oracle Cloud certified",
+    text: "OCI 2025 AI Foundations Associate. Awarded 24 Oct 2025, valid until 24 Oct 2027.",
+  },
+  {
+    title: "Quality Expert at Crio.do",
+    text: "Awarded for project quality and coding standards.",
+  },
+  {
+    title: "GDSC Technical Lead",
+    text: "Led college-wide technical initiatives as Technical Lead of the Google Developer Student Club.",
+  },
+  {
+    title: "TEDx for 150+ attendees",
+    text: "Spearheaded a TEDx event and secured $2,000 in university and local sponsorships.",
+  },
 ];
 
 export const stack: StackGroup[] = [
   {
-    label: "Daily",
-    items: ["TypeScript", "React", "Next.js", "Node.js", "Express", "Python", "PostgreSQL", "MongoDB", "Tailwind", "Zustand", "System design"],
+    label: "Languages",
+    items: ["Python", "JavaScript (ES6+)", "TypeScript", "Java", "Dart", "C++", "SQL"],
   },
   {
-    label: "Comfortable",
-    items: ["LLM agents", "FastAPI", "PyTorch", "AWS", "REST APIs", "Microservices", "Prisma", "Firebase", "shadcn/ui"],
+    label: "Frontend",
+    items: ["React", "Redux Toolkit", "Next.js", "Flutter", "Tailwind CSS", "GSAP"],
   },
-  { label: "Learning", items: ["Docker", "Cypress"] },
+  {
+    label: "Backend / realtime",
+    items: ["FastAPI", "Node.js", "Express.js", "REST APIs", "Zod", "WebSockets", "WebRTC", "LiveKit"],
+  },
+  {
+    label: "Cloud / DevOps",
+    items: ["AWS", "Docker", "Kubernetes", "CI/CD (GitHub Actions)", "Git", "Linux"],
+  },
+  {
+    label: "Databases",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    label: "QA / monitoring",
+    items: ["Cypress", "automated testing", "code review", "debugging", "Grafana", "logging"],
+  },
+  {
+    label: "AI / LLM",
+    items: ["Gemini API", "LLM integration", "structured outputs (JSON Schema)", "prompt design"],
+  },
 ];

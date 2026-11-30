@@ -2,7 +2,7 @@ export type Project = {
   title: string;
   description: string;
   image: string;
-  liveLink: string;
+  liveLink?: string;
   repoLink: string;
   videoLink?: string;
   techStack: string[];

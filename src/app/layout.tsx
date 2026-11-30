@@ -10,23 +10,16 @@ const sans = Schibsted_Grotesk({
   variable: "--font-sans",
 });
 
-
-
 const description =
-  "Full-stack engineer who ships AI products and gets developers to use them. 150+ merged PRs to Next.js, Mastra, LiteLLM, OpenHands and LlamaIndex. Open to Software Engineer and DevRel roles.";
+  "Full-stack engineer with ~3 years building production apps in Python, React, FastAPI and AWS. Real-time systems, WebRTC, and GenAI. Open to Software Engineer roles.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://neha-portfoliooo.vercel.app"),
-  title: "Neha Prasad · Full-stack engineer",
+  title: "Yash Yadav · Full-stack engineer",
   description,
   openGraph: {
-    title: "Neha Prasad",
+    title: "Yash Yadav",
     description,
-    images: ["/portner.png"],
-  },
-  twitter: {
-    card: "summary",
-    creator: "@nehaaaa_6",
+    images: ["/portrait.jpg"],
   },
 };
 

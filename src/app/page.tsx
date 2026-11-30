@@ -3,27 +3,21 @@ import type { ReactNode } from "react";
 
 import ContactSection from "@/components/ContactSection";
 import GardenFooter from "@/components/GardenFooter";
-import IntroVideo from "@/components/IntroVideo";
 import ThemeToggle from "@/components/ThemeToggle";
 import {
   EMAIL,
+  GITHUB_URL,
+  NAME,
   RESUME_URL,
-  X_FOLLOWERS,
-  X_HANDLE,
   about,
   contributions,
   experience,
   highlights,
-  posts,
   projects,
-  recognition,
   socials,
   stack,
   stats,
 } from "@/data/portfolio";
-
-const VISIBLE_PRS = 6;
-
 
 function MergedIcon({ className }: { className?: string }) {
   return (
@@ -73,32 +67,24 @@ function External({
   );
 }
 
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
 export default function Home() {
+  const extraPrs = contributions.length > 2 ? contributions.slice(2) : [];
+
   return (
     <>
       <header className="topbar">
         <div className="topbar-inner">
           <a href="#top" className="brand">
             <span className="brand-mark" aria-hidden="true">
-              N
+              Y
             </span>
-            <span className="brand-name">Neha Prasad</span>
+            <span className="brand-name">{NAME}</span>
           </a>
           <nav aria-label="Sections" className="topnav">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
             <a href="#open-source">Open source</a>
             <a href="#work">Work</a>
-            <a href="#x">On X</a>
           </nav>
           <div className="topbar-end">
             <ThemeToggle />
@@ -113,12 +99,10 @@ export default function Home() {
         <section className="hero">
           <div className="hero-copy">
             <p className="kicker">Full-stack engineer</p>
-            <h1 className="hero-title">
-              I ship AI products, and get developers to use them.
-            </h1>
+            <h1 className="hero-title">I ship real-time products, and the backends that keep them reliable.</h1>
             <p className="hero-status">
               <span className="dot" aria-hidden="true" />
-              Looking for a full-time Software Engineer or DevRel role · Mumbai or remote
+              Looking for a full-time Software Engineer role · India or remote
             </p>
             <div className="hero-actions">
               <External href={RESUME_URL} className="button button--primary">
@@ -139,8 +123,8 @@ export default function Home() {
           <div className="hero-visual">
             <div className="hero-portrait">
               <Image
-                src="/portner.png"
-                alt="Neha Prasad, smiling, in a cap on a wooden bridge"
+                src="/portrait.jpg"
+                alt="Yash Yadav, professional headshot in a light blue shirt and red tie"
                 width={840}
                 height={1050}
                 priority
@@ -193,48 +177,28 @@ export default function Home() {
           id="open-source"
           title="Open source"
           aside={
-            <External href="https://github.com/nehaaprasad" className="pill pill--link">
+            <External href={GITHUB_URL} className="pill pill--link">
               See all on GitHub
             </External>
           }
         >
           <div className="prs-card">
             <ul className="prs">
-              {contributions.slice(0, VISIBLE_PRS).map((pr) => (
+              {contributions.slice(0, 2).map((pr) => (
                 <PrRow key={pr.url} {...pr} />
               ))}
             </ul>
-            <details className="more">
-              <summary>
-                {contributions.length - VISIBLE_PRS} more pull requests
-              </summary>
-              <ul className="prs">
-                {contributions.slice(VISIBLE_PRS).map((pr) => (
-                  <PrRow key={pr.url} {...pr} />
-                ))}
-              </ul>
-            </details>
+            {extraPrs.length > 0 && (
+              <details className="more">
+                <summary>{extraPrs.length} more pull requests</summary>
+                <ul className="prs">
+                  {extraPrs.map((pr) => (
+                    <PrRow key={pr.url} {...pr} />
+                  ))}
+                </ul>
+              </details>
+            )}
           </div>
-
-          <h3 className="subhead">
-            What maintainers said
-          </h3>
-          <ul className="shots" aria-label="Maintainer feedback, scrolls sideways">
-            {recognition.map((item) => (
-              <li key={item.label}>
-                <External href={item.prUrl} className="shot">
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    width={520}
-                    height={320}
-                    sizes="340px"
-                  />
-                  <span>{item.label}</span>
-                </External>
-              </li>
-            ))}
-          </ul>
         </Section>
 
         <Section id="work" title="Projects">
@@ -246,34 +210,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </Section>
-
-        <Section
-          id="x"
-          title="On X"
-          aside={
-            <External href={`https://x.com/${X_HANDLE}`} className="pill pill--link">
-              @{X_HANDLE} · {X_FOLLOWERS} followers
-            </External>
-          }
-        >
-          <ol className="posts">
-            {posts.map((post) => (
-              <li key={post.url}>
-                <External href={post.url} className="post">
-                  <p className="post-views">
-                    <strong>{post.views}</strong> views
-                  </p>
-                  <p className="post-text">{post.text}</p>
-                  <p className="post-meta">
-                    <span>{post.likes} likes</span>
-                    {post.video && <span>Video</span>}
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  </p>
-                </External>
-              </li>
-            ))}
-          </ol>
         </Section>
 
         <Section id="stack" title="Stack and education">
@@ -301,14 +237,17 @@ export default function Home() {
       </main>
 
       <GardenFooter />
-      <IntroVideo />
     </>
   );
 }
 
+function projectHref(project: (typeof projects)[number]) {
+  return project.liveLink ?? project.repoLink;
+}
+
 function Browser({ project, sizes }: { project: (typeof projects)[number]; sizes: string }) {
   return (
-    <External href={project.liveLink} className="browser">
+    <External href={projectHref(project)} className="browser">
       <Image
         src={project.image}
         alt={`${project.title} screenshot`}
@@ -324,7 +263,7 @@ function ProjectText({ project }: { project: (typeof projects)[number] }) {
   return (
     <div className="project-text">
       <h3 className="project-title">
-        <External href={project.liveLink}>{project.title}</External>
+        <External href={projectHref(project)}>{project.title}</External>
       </h3>
       <p>{project.description}</p>
       <ul className="chips chips--small">
@@ -333,9 +272,8 @@ function ProjectText({ project }: { project: (typeof projects)[number] }) {
         ))}
       </ul>
       <p className="project-links">
-        <External href={project.liveLink}>Live</External>
+        {project.liveLink && <External href={project.liveLink}>Live</External>}
         <External href={project.repoLink}>Code</External>
-        {project.videoLink && <External href={project.videoLink}>Demo video</External>}
       </p>
     </div>
   );

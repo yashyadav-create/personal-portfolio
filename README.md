@@ -1,18 +1,17 @@
-# Neha Prasad · Portfolio
+# Yash Yadav · Portfolio
 
-A Next.js recreation of [neha-prasad-portfolio.vercel.app](https://neha-prasad-portfolio.vercel.app/): a warm, editorial personal site for a full-stack engineer who ships AI products and open-source PRs.
+Personal site for **Yash Yadav**, a full-stack engineer who ships real-time products — FastAPI, React, WebRTC — and the backends that keep them reliable.
 
 ## What’s on the page
 
-- Hero with portrait, availability, resume and social links
-- Stats, about, experience, and a list of merged pull requests
-- Maintainer feedback screenshots in a sideways-scrolling row
-- Project cards with Live / Code links
-- Recent posts on X, stack, and education
-- Contact with an inline Cal.com calendar
-- Light / dark theme, a 1-minute intro video, and a garden footer
+- Hero with portrait, resume, email, GitHub and LinkedIn
+- Experience at Colligence Research and Crio.do
+- Merged flutter-webrtc pull requests
+- CallScope and AI PR Reviewer
+- Stack, education, Oracle Cloud AI Foundations certificate
+- Contact by email or phone
 
-Content lives in `src/data/portfolio.ts`. Colors and layout live in `src/app/globals.css`.
+Content lives in `src/data/portfolio.ts`. Swap the portrait at `public/portrait.jpg`. Resume and certificate are in `public/`.
 
 ## Run locally
 

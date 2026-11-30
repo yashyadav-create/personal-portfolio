@@ -1,5 +1,5 @@
 import LocalTime from "@/components/LocalTime";
-import { BLOG_URL } from "@/data/portfolio";
+import { GITHUB_URL, NAME } from "@/data/portfolio";
 
 const W = 1440;
 const H = 360;
@@ -70,20 +70,12 @@ const stones = [
 export default function GardenFooter() {
   return (
     <footer className="footer">
-      <p className="footer-note">© {new Date().getFullYear()} Neha Prasad</p>
+      <p className="footer-note">© {new Date().getFullYear()} {NAME}</p>
       <p className="footer-meta">
         <LocalTime />
         <span aria-hidden="true"> · </span>
-        <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">
-          Blog
-        </a>
-        <span aria-hidden="true"> · </span>
-        <a
-          href="https://github.com/nehaprasad-dev/neha-portfolio"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Source
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+          GitHub
         </a>
       </p>
 
