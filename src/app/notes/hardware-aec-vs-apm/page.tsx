@@ -20,12 +20,13 @@ export default function AecNote() {
       <p className="kicker">
         <Link href="/notes">Engineering notes</Link>
         <span aria-hidden="true"> / </span>
-        02 · Real-time audio debugging
+        03 · Real-time audio debugging
       </p>
       <h1>Hardware AEC vs software APM: investigating echo on Android</h1>
       <p className="story-lead">
-        Improved measured Echo Return Loss Enhancement (ERLE) from 0.2 dB to 9+ dB by addressing the
-        hardware audio-processing path and enabling WebRTC software APM.
+        Improved measured Echo Return Loss Enhancement (ERLE) from 0.2 dB to 9+ dB. We found the
+        leak by testing real Android devices from version 16 down to 11 — older phones had weaker
+        noise-cancellation hardware, and the platform AEC was not enough.
       </p>
 
       <ErleChart />
@@ -42,7 +43,10 @@ export default function AecNote() {
         <p>
           That is what we measured on a Realme earpiece in Circle production: hardware processing
           on, ERLE ≈ 0.2 dB. Callers heard themselves. The canceller was not “a bit weak.” It was
-          effectively idle.
+          effectively idle. Newer phones in the same matrix — we went from Android 16 down to 11 —
+          often hid this, because their hardware AEC was good enough. Backwards compatibility was
+          the constraint that forced the investigation. If we had only tested the latest device, we
+          would have shipped echo for everyone still on an older model.
         </p>
       </section>
 
@@ -97,6 +101,12 @@ export default function AecNote() {
           Merged as <External href={pr.url}>flutter-webrtc #{pr.number}</External> on 6 July 2026,
           listed in the 1.6.0 changelog. Eight CI checks passed, including Android. Existing apps
           that never set the flag keep the old path.
+        </p>
+        <p>
+          I did not find this alone. I led the developers testing with me, and we kept asking for
+          more device coverage until an older phone reproduced it reliably. You cannot make a
+          foolproof audio stack; you can refuse to stop at the happy path. More on that ownership in{" "}
+          <Link href="/notes/owning-realtime">Owning real-time communication</Link>.
         </p>
       </section>
 

@@ -19,13 +19,14 @@ export default function MacosNote() {
       <p className="kicker">
         <Link href="/notes">Engineering notes</Link>
         <span aria-hidden="true"> / </span>
-        01 · Native audio engineering
+        02 · Native audio engineering
       </p>
       <h1>Debugging a macOS audio crash inside flutter-webrtc</h1>
       <p className="story-lead">
-        Toggling the microphone during screen share with system audio crashed Circle on macOS. The
-        stack pointed into WebRTC&apos;s AVAudioEngine audio device module, not into application
-        Dart.
+        Toggling the microphone during screen share with system audio crashed Circle on macOS. We
+        only found it because we treated macOS as its own test surface, not as “the Flutter build
+        but on a laptop.” The stack pointed into WebRTC&apos;s AVAudioEngine audio device module,
+        not into application Dart.
       </p>
 
       <section>
@@ -92,7 +93,16 @@ format.sampleRate == hwFormat.sampleRate`}</code>
         <p>
           The lesson I keep: when a real-time client crashes, read the native assertion before
           touching Dart. The application was doing something reasonable; the audio device module
-          underneath it was not.
+          underneath it was not. This is also why I spent time inside the flutter-webrtc repository
+          instead of stopping at “the plugin crashed.” If I owned the product, I needed to own the
+          native path.
+        </p>
+        <p>
+          We missed this case on the first pass. Reality is you cannot write a 100% bulletproof
+          matrix. A teammate toggling the mic while sharing a window is a normal meeting, and it
+          still was not in our first checklist. Grinding macOS as its own platform is how it
+          surfaced. I wrote more about that ownership in{" "}
+          <Link href="/notes/owning-realtime">Owning real-time communication</Link>.
         </p>
       </section>
 

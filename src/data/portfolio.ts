@@ -78,6 +78,7 @@ export const circleStack = [
 
 export const circleMetrics = [
   { value: "3", label: "Client platforms" },
+  { value: "11–16", label: "Android versions on real devices" },
   { value: "1080p", label: "Adaptive screen share" },
   { value: "0.2 → 9+ dB", label: "Measured ERLE" },
 ];
@@ -166,7 +167,7 @@ export const jobs: Job[] = [
     companyUrl: "https://colligence.in/",
     role: "Software Engineer",
     period: "February 2025 – July 2026",
-    text: "Owned screen sharing, the FastAPI call backend, and production audio debugging on Circle, a real-time communication product.",
+    text: "Owned Circle's real-time communication platform end to end — clients, backend, and production audio. Led the developers working with me on it, and took short initial requirements through device testing across Android 11–16, web, macOS and Windows.",
     href: "/work/circle",
     hrefLabel: "Read the Circle case study",
   },
@@ -181,25 +182,32 @@ export const jobs: Job[] = [
 
 export const notes: Note[] = [
   {
-    slug: "macos-audio-crash",
+    slug: "owning-realtime",
     index: "01",
+    title: "Owning real-time communication — and learning it the hard way",
+    difficulty: "Product ownership",
+    dek: "Short requirements, real devices from Android 16 down to 11, and leading the people who helped me grind every platform.",
+  },
+  {
+    slug: "macos-audio-crash",
+    index: "02",
     title: "Debugging a macOS audio crash inside flutter-webrtc",
     difficulty: "Native audio engineering",
-    dek: "Sample-rate mismatch, AVAudioEngine, CoreAudio ADM, and the upstream fix that shipped in v1.3.1.",
+    dek: "A test case we missed until macOS, then a sample-rate crash that only showed up once I opened the native WebRTC stack.",
   },
   {
     slug: "hardware-aec-vs-apm",
-    index: "02",
+    index: "03",
     title: "Hardware AEC vs software APM: investigating echo on Android",
     difficulty: "Real-time audio debugging",
-    dek: "Why the platform canceller leaked, how AEC3 got a clean path, and how ERLE moved from 0.2 dB to 9+ dB.",
+    dek: "Older phones had weaker noise-cancellation hardware. We found it by testing Android 16 down to 11, then switched those devices to WebRTC AEC3.",
   },
   {
     slug: "rtc-analytics-pipeline",
-    index: "03",
+    index: "04",
     title: "Designing an analytics pipeline for real-time communication",
     difficulty: "Backend and data engineering",
-    dek: "Lifecycle events, SQL CTEs, session reconstruction, and known-answer tests against a hand-built fixture.",
+    dek: "After owning Circle, I wanted a dashboard that asked the same questions we asked in testing: are people using it, and what is breaking?",
   },
 ];
 

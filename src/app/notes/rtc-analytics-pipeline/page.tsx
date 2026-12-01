@@ -16,13 +16,14 @@ export default function PipelineNote() {
       <p className="kicker">
         <Link href="/notes">Engineering notes</Link>
         <span aria-hidden="true"> / </span>
-        03 · Backend and data engineering
+        04 · Backend and data engineering
       </p>
       <h1>Designing an analytics pipeline for real-time communication</h1>
       <p className="story-lead">
-        After shipping Circle, I wanted a dashboard that answered the questions an RTC team actually
-        asks. CallScope is that dashboard. The dataset is synthetic — 6,400 sessions, 26,000 events,
-        90 days — so every number is inspectable.
+        After owning Circle, I wanted a dashboard that asked the same questions we asked in testing:
+        are people actually using it, and what is breaking when they try? CallScope is that
+        dashboard. The dataset is synthetic — 6,400 sessions, 26,000 events, 90 days — so every
+        number is inspectable.
       </p>
       <p className="synth-note">Synthetic dataset · 90 days · not production traffic</p>
 
@@ -87,6 +88,13 @@ export default function PipelineNote() {
           P95s next to medians — tail latency is where callers hang up. Reconnects per connected
           minute as a network-quality series. Anomaly flags when abnormal ends exceed a rolling
           baseline. None of those require a new table.
+        </p>
+        <p>
+          I built this because owning Circle taught me that missed test cases become production
+          mysteries unless you can see them in aggregate. A reconnect storm on an older Android
+          build looks like “a flaky user” until you have a KPI for it. The dashboard is synthetic;
+          the questions came from real devices. That loop — build, test, look again — is in{" "}
+          <Link href="/notes/owning-realtime">Owning real-time communication</Link>.
         </p>
         <p className="case-links">
           <External href={CALLSCOPE_LIVE}>Explore the live dashboard</External>

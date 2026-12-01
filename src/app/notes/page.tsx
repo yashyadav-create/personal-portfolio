@@ -6,7 +6,7 @@ import { notes } from "@/data/portfolio";
 export const metadata: Metadata = {
   title: "Engineering notes",
   description:
-    "Technical notes on native WebRTC audio, Android echo cancellation, and an event-sourced RTC analytics pipeline.",
+    "What I learned owning Circle's real-time platform: device testing from Android 16 to 11, native WebRTC audio, and an event-sourced analytics pipeline.",
 };
 
 export default function NotesIndex() {
@@ -17,10 +17,11 @@ export default function NotesIndex() {
         <span aria-hidden="true"> / </span>
         Engineering notes
       </p>
-      <h1>Things I learned in production.</h1>
+      <h1>Things I learned while building it.</h1>
       <p className="story-lead">
-        Three write-ups from problems I actually hit: a macOS audio crash, an Android echo path, and
-        an analytics pipeline for session lifecycle events.
+        I owned Circle&apos;s real-time communication platform. These notes are from that work —
+        short requirements, a team I led, real devices from Android 16 down to 11, and the native
+        WebRTC code I had to read when the happy path failed.
       </p>
       <ul className="note-list">
         {notes.map((note) => (

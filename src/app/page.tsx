@@ -143,9 +143,10 @@ export default function Home() {
               <h3 className="case-title">Making real-time communication work across devices.</h3>
               <p>
                 Circle is a production communication product at Colligence Research: voice, video,
-                meetings and screen sharing. I owned the screen-sharing client work, the FastAPI
-                call backend, and the audio investigation that led to two merged flutter-webrtc
-                contributions. Deployment and CI on AWS were with DevOps.
+                meetings and screen sharing. I owned that real-time platform end to end, led the
+                developers working with me on it, and took short initial requirements through real
+                device testing from Android 16 down to 11, plus web, macOS and Windows. Deployment
+                and CI on AWS were with DevOps.
               </p>
               <ul className="metric-row" aria-label="Circle metrics">
                 {circleMetrics.map((item) => (
@@ -156,10 +157,10 @@ export default function Home() {
                 ))}
               </ul>
               <p>
-                Improved measured Echo Return Loss Enhancement (ERLE) from 0.2 dB to 9+ dB by
-                addressing the hardware audio-processing path and enabling WebRTC software APM. The
-                full investigation — product context, architecture, three challenges, and the echo
-                deep dive — is on the case-study page.
+                Older phones had weaker noise-cancellation hardware, so we switched those devices to
+                WebRTC software AEC3. Measured Echo Return Loss Enhancement (ERLE) went from 0.2 dB
+                to 9+ dB. The full story — ownership, architecture, the echo deep dive, and what I
+                learned building it — is on the case-study page.
               </p>
               <ul className="chips">
                 {circleStack.map((tech) => (
@@ -168,6 +169,7 @@ export default function Home() {
               </ul>
               <p className="case-links">
                 <Link href="/work/circle">Read the engineering case study</Link>
+                <Link href="/notes/owning-realtime">What I learned owning it</Link>
                 <a href="#open-source">Open source contributions</a>
               </p>
             </div>
@@ -338,7 +340,10 @@ export default function Home() {
           <h2 id="notes-title" className="section-title">
             Engineering notes
           </h2>
-          <p className="section-dek">Things I learned while building and debugging production software.</p>
+          <p className="section-dek">
+            What I learned owning Circle&apos;s real-time stack — testing it on real devices, leading
+            the people who built it with me, and going into WebRTC when the happy path was not enough.
+          </p>
         </header>
         <ul className="note-list">
           {notes.map((note) => (

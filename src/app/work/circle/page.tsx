@@ -25,8 +25,9 @@ export default function CircleCaseStudy() {
       </p>
       <h1>Circle — engineering case study</h1>
       <p className="story-lead">
-        A production real-time communication product. I owned screen sharing, the call backend, and
-        the audio investigation that became two merged flutter-webrtc pull requests.
+        I owned Circle&apos;s real-time communication platform — voice, video, meetings, screen
+        sharing, the call backend, and the audio path. I led the developers working with me on it.
+        Two of the bugs we found became merged flutter-webrtc pull requests.
       </p>
       <p className="story-meta">
         Colligence Research · Software Engineer · February 2025 – July 2026 · Flutter, FastAPI,
@@ -39,6 +40,7 @@ export default function CircleCaseStudy() {
         <a href="#challenges">03 Challenges</a>
         <a href="#echo">04 Echo deep dive</a>
         <a href="#outcome">05 Outcome</a>
+        <a href="#learned">06 What I learned</a>
       </nav>
 
       <section id="context">
@@ -46,16 +48,21 @@ export default function CircleCaseStudy() {
         <p>
           Circle is a real-time communication product at Colligence Research. People use it to make
           voice and video calls, join meetings, and share their screens. The clients run on Android,
-          Windows and macOS. Media travels over WebRTC / LiveKit. Signaling, session state and
-          notifications live in a Python FastAPI backend on Supabase (PostgreSQL).
+          Windows and macOS. We tested the Android client on real devices from version 16 down to
+          11 — backwards compatibility was the constraint, not a nice-to-have. Media travels over
+          WebRTC / LiveKit. Signaling, session state and notifications live in a Python FastAPI
+          backend on Supabase (PostgreSQL).
         </p>
         <p>
-          I was not a spectator on that stack. On a small product team I personally built
-          cross-platform screen sharing with adaptive quality up to 1080p, the FastAPI call backend
-          (dual-channel alerts so none are missed, plus multi-device sync), and the production audio
-          debugging that led to the echo fix. I investigated Meet and screen-share failures from
-          Grafana and logs, and reviewed code for two to three teammates. AWS deploy and CI/CD were
-          done with DevOps — I collaborated on that work; I did not own the pipeline alone.
+          I owned that surface. The initial requirements were short — they described the product, not
+          the matrix. I had to decide which platforms to improve, get inside the WebRTC repository
+          so I understood the components, and turn a concise brief into something that survived real
+          devices. I built cross-platform screen sharing with adaptive quality up to 1080p, the
+          FastAPI call backend (dual-channel alerts so none are missed, plus multi-device sync), and
+          the production audio debugging that led to the echo fix. I led the developers working with
+          me: reviewing their code, guiding them through the call paths, and testing with them. AWS
+          deploy and CI/CD were with DevOps — I collaborated on that work; I did not own the
+          pipeline alone.
         </p>
       </section>
 
@@ -81,10 +88,12 @@ export default function CircleCaseStudy() {
         <h3>Cross-platform screen sharing</h3>
         <p>
           Screen sharing had to work on Android, Windows and macOS, with quality that adapted to the
-          network up to 1080p. Each platform has a different capture surface, permission model and
-          system-audio story. The macOS path in particular exposed a crash in flutter-webrtc when
-          system audio and the microphone were both live — that investigation became{" "}
-          <Link href="/notes/macos-audio-crash">the CoreAudio ADM fix</Link>.
+          network up to 1080p. I did not treat Flutter as “write once.” We ground through the matrix
+          one platform at a time — web, Android, macOS, Windows — because each OS has a different
+          capture surface, permission model and system-audio story. The macOS path exposed a crash
+          in flutter-webrtc when system audio and the microphone were both live. That only showed up
+          because we tested macOS as its own product, not as an afterthought. The investigation
+          became <Link href="/notes/macos-audio-crash">the CoreAudio ADM fix</Link>.
         </p>
 
         <h3>Call delivery and multi-device sync</h3>
@@ -97,8 +106,10 @@ export default function CircleCaseStudy() {
 
         <h3>Hardware AEC versus software APM</h3>
         <p>
-          Some Android devices leaked far-end audio into the microphone even with the platform echo
-          canceller enabled. That is the deep dive below. Measured Echo Return Loss Enhancement
+          We tested on real Android devices from version 16 down to 11. Backwards compatibility
+          mattered more than a clean demo on the newest phone. Older-model hardware often had weaker
+          noise cancellation, and some of those devices leaked far-end audio even with the platform
+          echo canceller enabled. That is the deep dive below. Measured Echo Return Loss Enhancement
           (ERLE) is the number that made the investigation honest: the hardware path sat at 0.2 dB.
         </p>
       </section>
@@ -175,6 +186,22 @@ export default function CircleCaseStudy() {
           What I want an engineering manager to take away: I can follow a production audio failure
           from a user-visible symptom, through platform APIs, into a native WebRTC change, measure
           the result, and contribute it upstream so the next product does not rediscover it.
+        </p>
+      </section>
+
+      <section id="learned">
+        <h2>06. What I learned by building it</h2>
+        <p>
+          You cannot make a 100% bulletproof real-time app. Some issues only appear on an older
+          phone, a particular OS build, or a combination nobody wrote down. The useful response is
+          not pretending the matrix is complete — it is giving the work time, testing with the
+          people around you, and going into the native stack when the happy path is a lie.
+        </p>
+        <p>
+          Learn by building and testing is the most important thing I took from Circle. I wrote more
+          about that ownership — the short requirements, the lead role, the Android 11–16 device
+          matrix — in{" "}
+          <Link href="/notes/owning-realtime">Owning real-time communication</Link>.
         </p>
       </section>
 

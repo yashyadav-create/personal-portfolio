@@ -41,7 +41,7 @@ html[data-theme="dark"] {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -974,10 +974,17 @@ main,
   border-top: 2px solid var(--ink);
 }
 
-.note-card {
+.note-card,
+.story a.note-card {
   display: block;
   padding-block: 1.2rem;
   border-bottom: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.story a.note-card:hover {
+  color: inherit;
 }
 
 .note-card:hover h3 {
